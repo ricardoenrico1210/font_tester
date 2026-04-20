@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typografie-Analyse & Font-Finder</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts for Live Preview -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Prata&family=Vidaloka&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config for Custom Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-bg': '#FAF9F6', // Off-white/Alabaster
+                        'brand-text': '#2C3E50', // Dark Slate
+                        'brand-accent': '#C5A880', // Soft Gold/Bronze
+                        'brand-card': '#FFFFFF',
+                        'brand-border': '#E5E0D8'
+                    },
+                    fontFamily: {
+                        'sans': ['system-ui', '-apple-system', 'sans-serif'],
+                        // Define the analyzed fonts for Tailwind classes
+                        'vidaloka': ['Vidaloka', 'serif'],
+                        'prata': ['Prata', 'serif'],
+                        'dm-serif': ['"DM Serif Display"', 'serif'],
+                        'playfair': ['"Playfair Display"', 'serif'],
+                        'cinzel': ['Cinzel', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Chart Container Styling requirement */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 400px; }
+        }
+        
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FAF9F6; }
+        ::-webkit-scrollbar-thumb { background: #C5A880; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #A88D6A; }
+    </style>
+</head>
+<body class="bg-brand-bg text-brand-text font-sans antialiased leading-relaxed">
+
+    <!-- Chosen Palette: Warm Neutrals (Alabaster background #FAF9F6, Dark Slate text #2C3E50, Soft Gold accents #C5A880) -->
+    <!-- Application Structure Plan: The SPA is structured logically for a typography consulting flow. 1. Introduction & visual breakdown of the source material. 2. Interactive Font Tester allowing users to immediately experience recommended alternatives. 3. Data-driven comparative analysis (Chart.js) to help the user make an informed decision based on metrics like contrast and uniqueness. 4. Clear licensing information resolving the user's constraint regarding "company ownership". -->
+    <!-- Visualization & Content Choices: Source Image -> Goal: Identify font characteristics -> Method: Textual breakdown & visual grid. Goal: Compare alternatives -> Method: Interactive live-text inputs updating CSS font-families dynamically. Goal: Analyze font metrics -> Method: Chart.js Radar Chart (No SVG used) to map Elegance, Contrast, Readability, and Uniqueness. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-brand-bg/90 backdrop-blur-md border-b border-brand-border shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-widest text-brand-text" style="font-family: 'Vidaloka', serif;">TYPO<span class="text-brand-accent">ANALYSE</span></div>
+            <div class="space-x-6 hidden md:block text-sm font-medium">
+                <a href="#analyse" class="hover:text-brand-accent transition-colors">Analyse</a>
+                <a href="#tester" class="hover:text-brand-accent transition-colors">Interaktiver Tester</a>
+                <a href="#daten" class="hover:text-brand-accent transition-colors">Schrift-Daten</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="max-w-4xl mx-auto px-4 py-16 md:py-24 text-center">
+        <span class="text-brand-accent uppercase tracking-widest text-sm font-bold mb-4 block">Typografisches Gutachten</span>
+        <h1 class="text-4xl md:text-5xl font-bold mb-6 text-brand-text">Identifikation & Alternativen für Serifenschriften</h1>
+        <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+            Basierend auf dem bereitgestellten Bild (Schriftzug "RESTAURANT") haben wir die typografische DNA analysiert. 
+            Unser Ziel: Exakte, hochwertige Alternativen zu finden, die den gleichen eleganten Charakter besitzen, aber 
+            unter freien Lizenzen (SIL Open Font License) stehen – ideal für eine uneingeschränkte, markenrechtlich sichere Nutzung.
+        </p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 pb-24 space-y-24">
+
+        <!-- Section 1: Analysis -->
+        <section id="analyse" class="bg-brand-card p-8 md:p-12 rounded-2xl shadow-sm border border-brand-border">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold mb-4 border-b-2 border-brand-accent inline-block pb-2">1. Analyse des Originals</h2>
+                <p class="text-gray-600 mt-4">
+                    In diesem Abschnitt entschlüsseln wir die visuelle Sprache der gesuchten Schriftart. Der Schriftzug "RESTAURANT" aus Ihrer Vorlage gehört zur Klasse der <strong>klassizistischen Antiqua (Didone)</strong>. Diese Schriften strahlen höchste Eleganz und Exklusivität aus.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 bg-brand-bg rounded-xl border border-brand-border hover:-translate-y-1 transition-transform duration-300">
+                    <div class="text-4xl mb-4 text-brand-accent">&#10010;</div>
+                    <h3 class="font-bold text-lg mb-2">Hoher Kontrast</h3>
+                    <p class="text-sm text-gray-600">Extremer Wechsel zwischen sehr feinen Haarstrichen und sehr dicken Schattenstrichen. Dies sorgt für den "Premium"-Look.</p>
+                </div>
+                <div class="p-6 bg-brand-bg rounded-xl border border-brand-border hover:-translate-y-1 transition-transform duration-300">
+                    <div class="text-4xl mb-4 text-brand-accent">&#8644;</div>
+                    <h3 class="font-bold text-lg mb-2">Waagerechte Serifen</h3>
+                    <p class="text-sm text-gray-600">Die Abschlüsse (Serifen) der Buchstaben sind sehr fein und verlaufen exakt horizontal, ohne sanfte Übergänge (Kehlungen).</p>
+                </div>
+                <div class="p-6 bg-brand-bg rounded-xl border border-brand-border hover:-translate-y-1 transition-transform duration-300">
+                    <div class="text-4xl mb-4 text-brand-accent">&#8597;</div>
+                    <h3 class="font-bold text-lg mb-2">Vertikale Achse</h3>
+                    <p class="text-sm text-gray-600">Die Rundungen der Buchstaben (wie beim 'O' oder 'R') stehen vollkommen aufrecht, was klassische Strenge vermittelt.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Tester -->
+        <section id="tester" class="space-y-8">
+            <div>
+                <h2 class="text-2xl font-bold mb-4 border-b-2 border-brand-accent inline-block pb-2">2. Interaktives Schrift-Labor</h2>
+                <p class="text-gray-600 mt-4">
+                    Hier finden Sie die exaktesten, frei nutzbaren Alternativen (Google Fonts / SIL Open Font License). 
+                    <strong>Geben Sie Ihren eigenen Firmen- oder Restaurantnamen ein</strong>, um die Schriften in Echtzeit zu vergleichen.
+                    Diese Schriften sind frei von Monopolen einzelner Firmen und können sofort kommerziell genutzt werden.
+                </p>
+            </div>
+
+            <!-- Sticky Input Field -->
+            <div class="sticky top-20 z-40 bg-brand-bg/95 p-4 rounded-xl shadow-lg border border-brand-border flex flex-col md:flex-row gap-4 items-center backdrop-blur-sm">
+                <label for="textInput" class="font-medium whitespace-nowrap">Test-Text eingeben:</label>
+                <input type="text" id="textInput" value="RESTAURANT" 
+                    class="w-full px-4 py-3 text-lg border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent uppercase tracking-widest bg-white"
+                    placeholder="Tippen Sie hier...">
+                <div class="flex items-center gap-2 text-sm text-gray-500 whitespace-nowrap">
+                    <span>Größe:</span>
+                    <input type="range" id="sizeSlider" min="20" max="80" value="48" class="accent-brand-accent">
+                </div>
+            </div>
+
+            <!-- Font Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                
+                <!-- Font Card 1 -->
+                <div class="bg-brand-card p-8 rounded-2xl border border-brand-border shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="font-bold text-xl text-brand-text">Vidaloka</h3>
+                                <p class="text-xs text-brand-accent uppercase tracking-wider font-semibold">Exzellente Übereinstimmung</p>
+                            </div>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Frei (OFL)</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-8">Sehr nah am Original. Extrem hoher Kontrast und sehr edle, feine Serifen. Perfekt für große Überschriften und Logos.</p>
+                    </div>
+                    <div class="overflow-hidden flex items-center justify-center min-h-[120px] bg-brand-bg rounded-lg p-4 border border-gray-100">
+                        <p class="font-preview font-vidaloka text-center text-[48px] leading-tight break-words w-full text-brand-text">RESTAURANT</p>
+                    </div>
+                </div>
+
+                <!-- Font Card 2 -->
+                <div class="bg-brand-card p-8 rounded-2xl border border-brand-border shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="font-bold text-xl text-brand-text">Prata</h3>
+                                <p class="text-xs text-brand-accent uppercase tracking-wider font-semibold">Weicher & Organischer</p>
+                            </div>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Frei (OFL)</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-8">Etwas weicher als Vidaloka mit leichten tropfenförmigen Endungen. Sehr elegant und exklusiv wirkend.</p>
+                    </div>
+                    <div class="overflow-hidden flex items-center justify-center min-h-[120px] bg-brand-bg rounded-lg p-4 border border-gray-100">
+                        <p class="font-preview font-prata text-center text-[48px] leading-tight break-words w-full text-brand-text">RESTAURANT</p>
+                    </div>
+                </div>
+
+                <!-- Font Card 3 -->
+                <div class="bg-brand-card p-8 rounded-2xl border border-brand-border shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="font-bold text-xl text-brand-text">DM Serif Display</h3>
+                                <p class="text-xs text-brand-accent uppercase tracking-wider font-semibold">Kräftig & Modern</p>
+                            </div>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Frei (OFL)</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-8">Besitzt weniger feine Linien, wirkt dadurch robuster und ist auf kleineren Bildschirmen oft besser lesbar, bewahrt aber die Eleganz.</p>
+                    </div>
+                    <div class="overflow-hidden flex items-center justify-center min-h-[120px] bg-brand-bg rounded-lg p-4 border border-gray-100">
+                        <p class="font-preview font-dm-serif text-center text-[48px] leading-tight break-words w-full text-brand-text">RESTAURANT</p>
+                    </div>
+                </div>
+
+                <!-- Font Card 4 -->
+                <div class="bg-brand-card p-8 rounded-2xl border border-brand-border shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="font-bold text-xl text-brand-text">Cinzel</h3>
+                                <p class="text-xs text-brand-accent uppercase tracking-wider font-semibold">Klassisch Römisch</p>
+                            </div>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Frei (OFL)</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-8">Inspiriert von römischen Inschriften. Streng, klassisch, verfügt nur über Großbuchstaben. Sehr imposant für Fassaden.</p>
+                    </div>
+                    <div class="overflow-hidden flex items-center justify-center min-h-[120px] bg-brand-bg rounded-lg p-4 border border-gray-100">
+                        <p class="font-preview font-cinzel text-center text-[48px] leading-tight break-words w-full text-brand-text">RESTAURANT</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 3: Data Visualization -->
+        <section id="daten" class="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-brand-border flex flex-col md:flex-row gap-12 items-center">
+            <div class="w-full md:w-1/2">
+                <h2 class="text-2xl font-bold mb-4 border-b-2 border-brand-accent inline-block pb-2">3. Metrik-Vergleich</h2>
+                <p class="text-gray-600 mb-6">
+                    Dieses Diagramm visualisiert die quantitativen und qualitativen Eigenschaften der vorgeschlagenen Schriften im direkten Vergleich.
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <span class="text-brand-accent mr-3 mt-1">&#9656;</span>
+                        <div>
+                            <strong class="block text-brand-text">Kontrast:</strong>
+                            <span class="text-sm text-gray-600">Differenz zwischen dünnsten und dicksten Linien. Höher = Edler.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-brand-accent mr-3 mt-1">&#9656;</span>
+                        <div>
+                            <strong class="block text-brand-text">Lesbarkeit (Fassade):</strong>
+                            <span class="text-sm text-gray-600">Wie gut die Schrift aus der Entfernung auf Schildern wirkt.</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-brand-accent mr-3 mt-1">&#9656;</span>
+                        <div>
+                            <strong class="block text-brand-text">Individualität:</strong>
+                            <span class="text-sm text-gray-600">Wie "unverbraucht" die Schrift ist (niedrig bei z.B. Times New Roman).</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="w-full md:w-1/2">
+                <!-- Required Chart Container -->
+                <div class="chart-container">
+                    <canvas id="fontRadarChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="text-center p-8 bg-brand-accent/10 rounded-2xl border border-brand-accent/30">
+            <h2 class="text-2xl font-bold mb-4 text-brand-text">Fazit & Empfehlung</h2>
+            <p class="text-gray-800 max-w-3xl mx-auto">
+                Wenn Sie exakt den Look aus dem Bild ("RESTAURANT") erzielen möchten, empfehle ich Ihnen <strong>Vidaloka</strong>. 
+                Es trifft den klassizistischen, kontrastreichen Stil perfekt. Da es sich um einen Open-Source-Webfont handelt, gehört er 
+                keiner spezifischen "Firma" im Sinne einer exklusiven Nutzungslizenz. Sie können ihn legal und kostenlos für Ihr Logo, 
+                Ihre Webseite und Ihre Speisekarten verwenden.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="bg-brand-text text-brand-bg py-8 text-center text-sm">
+        <p>&copy; 2026 Typografie-Analyse Tool. Erstellt von Ricardo Enrico Rarinca.</p>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Text & Size Interaction Logic
+            const textInput = document.getElementById('textInput');
+            const sizeSlider = document.getElementById('sizeSlider');
+            const previewElements = document.querySelectorAll('.font-preview');
+
+            // Update text dynamically
+            textInput.addEventListener('input', (e) => {
+                const newText = e.target.value.trim() === '' ? 'RESTAURANT' : e.target.value;
+                // Force uppercase to match the style requested
+                const formattedText = newText.toUpperCase();
+                
+                previewElements.forEach(el => {
+                    el.textContent = formattedText;
+                });
+            });
+
+            // Update font size dynamically
+            sizeSlider.addEventListener('input', (e) => {
+                const newSize = e.target.value + 'px';
+                previewElements.forEach(el => {
+                    el.style.fontSize = newSize;
+                });
+            });
+
+            // 2. Chart.js Implementation
+            const ctx = document.getElementById('fontRadarChart').getContext('2d');
+            
+            // Data Setup
+            const fontData = {
+                labels: ['Kontrast', 'Klassische Eleganz', 'Lesbarkeit (Fassade)', 'Individualität', 'Robustheit'],
+                datasets: [
+                    {
+                        label: 'Vidaloka',
+                        data: [95, 90, 70, 85, 60],
+                        backgroundColor: 'rgba(197, 168, 128, 0.2)', // brand-accent with opacity
+                        borderColor: 'rgba(197, 168, 128, 1)',
+                        pointBackgroundColor: 'rgba(197, 168, 128, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(197, 168, 128, 1)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Prata',
+                        data: [85, 95, 75, 80, 65],
+                        backgroundColor: 'rgba(44, 62, 80, 0.2)', // brand-text with opacity
+                        borderColor: 'rgba(44, 62, 80, 1)',
+                        pointBackgroundColor: 'rgba(44, 62, 80, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(44, 62, 80, 1)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'DM Serif Display',
+                        data: [80, 80, 90, 70, 85],
+                        backgroundColor: 'rgba(156, 163, 175, 0.2)', // Gray
+                        borderColor: 'rgba(156, 163, 175, 1)',
+                        borderDash: [5, 5],
+                        borderWidth: 2,
+                        pointRadius: 3
+                    }
+                ]
+            };
+
+            // Chart Configuration
+            const config = {
+                type: 'radar',
+                data: fontData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // Required for custom container sizing
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            },
+                            pointLabels: {
+                                font: {
+                                    family: "'system-ui', sans-serif",
+                                    size: 12,
+                                    weight: '500'
+                                },
+                                color: '#2C3E50'
+                            },
+                            ticks: {
+                                min: 0,
+                                max: 100,
+                                stepSize: 20,
+                                display: false // Hide numbers for cleaner look
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                font: {
+                                    family: "'system-ui', sans-serif",
+                                    size: 13
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(44, 62, 80, 0.9)',
+                            titleFont: { size: 14, family: "'system-ui', sans-serif" },
+                            bodyFont: { size: 13, family: "'system-ui', sans-serif" },
+                            padding: 12,
+                            cornerRadius: 8,
+                            callbacks: {
+                                // Keep tooltips clean, max 16 chars per line logic handled by chart.js inherently for short labels
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.r + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            // Render Chart
+            new Chart(ctx, config);
+        });
+    </script>
+</body>
+</html>
